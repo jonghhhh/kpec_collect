@@ -1,0 +1,9 @@
+# 필수
+httpx>=0.28
+lxml>=6.0
+# sites.csv start 열이 render: 인 매체용 (설치 후: .venv/bin/python -m playwright install chromium)
+playwright>=1.55
+# 선택: crawl --impersonate (403/503 시 브라우저 TLS 재시도)
+curl_cffi>=0.17
+# export --format xlsx
+openpyxl>=3.1

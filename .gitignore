@@ -1,0 +1,11 @@
+# 비밀·환경
+.env
+.venv/
+__pycache__/
+*.pyc
+# 수집 결과(DB·xlsx·json·로그) — 웹 데이터는 publish_pages.sh 가 gh-pages 브랜치로 따로 올린다
+data/
+docs/data/
+docs/dist/
+# 별도 대조 실험(외부 서비스 키 사용)
+비큐AI/

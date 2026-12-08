@@ -1,0 +1,149 @@
+﻿name,domain,group,enabled,start,note
+강원도민일보,kado.net,daily_member,1,,
+강원일보,kwnews.co.kr,daily_member,1,"/{sec:list/25,list/392,list/32,list/26,list/27,list/28,list/217,list/243,list/245,list/84,list/85,list/86,list/214,list/66,list/67,list/68,list/69,list/204,list/195,list/200,list/216,list/73,list/75,list/76,list/77,list/79,list/78,list/80,list/156,list/177,list/179,list/58,list/59,list/60,list/61,list/63,list/65,list/18,list/19,list/17,list/20,list/21,list/22,list/23,list/128,list/54,list/55,list/56,list/70,list/71,list/120,list/121,list/122,list/124,list/192,list/113,list/115,list/44,list/40,list/33,list/35,list/45,list/37,list/36,list/47,list/49,list/39,list/46,list/42,list/43,list/48,list/38,list/41,list/34,list/50}?page={page}",첫 화면 섹션 목록(/list/N) 모두 합침
+경기일보,kyeonggi.com,daily_member,1,"@pubtime /{sec:list/36,list/97,list/23,list/24,list/25,list/26,list/27,list/28,list2/33,list3/35,list/160,list/186,list/217,list/218,list/219,list/220,list/37,list/38,list/106,list/111,list/117,list/123,list/98,list/48,list/49,list/50,list/51,list/52,list/53,list/54,list/55,list/56,list/57,list/58,list/59,list/159,list/60,list/61,list/62,list/63,list/64,list/65,list/66,list/67,list/68,list/29,list/70,list/71,list/72,list/73,list/74,list/75,list/76,list/77,list/78,list/79,list/80,list/81,list/82,list/83,list/84,list/34,list/21,list/86,list/87,list/88,list/89,list/90,list/132,list/91,list2/92,list3/94,list3/95,list3/149,list3/148,list6/185,list/161,list/162,list/163,list/164,list/30,list/32,list/216,list/150}?page={page}",첫 화면 섹션 목록(/list/N) 모두 합침; URL 번호 날짜는 작성일(12/1 비큐AI 대조) → @pubtime
+경남신문,knnews.co.kr,daily_member,1,/news/articleList.php?page={page},전체기사
+경남일보,gnnews.co.kr,daily_member,1,,
+경북도민일보,hidomin.com,daily_member,1,,
+경북매일,kbmaeil.com,daily_member,1,"/{sec:list/24,list/25,list/26,list/27,list/28,list/29,list/30,list/31,list/32,list/33,list/34,list/35,list/36,list/37,list/38,list/39,list/40,list/41,list/45,list/46,list/48,list/49,list/50,list/47,list/42,list/44,list/43,list/53,list/54,list/56,list/55,list/94,list/95,list/98,list/101,list/100,list/102,list/73}?page={page}",첫 화면 섹션 목록(/list/N) 모두 합침
+경북일보,kyongbuk.co.kr,daily_member,1,,
+경상일보,ksilbo.co.kr,daily_member,1,,
+경인일보,kyeongin.com,daily_member,1,-,전체 목록 못 찾음 → idscan·사이트맵
+경향신문,khan.co.kr,daily_member,1,/newest/articles?page={page},최신 기사
+광주일보,kwangju.co.kr,daily_member,1,"http://www.kwangju.co.kr/section.php?sid={sec:4,5,6,7,8,28,34,13,12,24,401,372,373,277,394,395,278,279,280,281,330,21,112,23,25,26,11,19,74,131}&page={page}",전체 목록이 없어 섹션 목록(첫 화면 메뉴 순 30개)을 합침. 기사 번호 앞 10자리가 유닉스 시각
+국민일보,kmib.co.kr,daily_member,1,@pubtime /list/845?page={page},최신뉴스 목록(쪽당 10건). URL 날짜는 입력일이고 지면 기사는 다음날 게시라 @pubtime
+국제신문,kookje.co.kr,daily_member,1,@pubtime /news2011/asp/list_news.asp?code=00&page={page},전체 목록. URL key 날짜는 지면 발행일(웹 입력은 전날 저녁)이라 @pubtime
+내일신문,naeil.com,daily_member,1,,robots.txt 차단
+대구일보,idaegu.com,daily_member,1,,
+대전일보,daejonilbo.com,daily_member,1,,
+대한경제,dnews.co.kr,daily_member,1,,robots.txt 차단
+동아일보,donga.com,daily_member,1,/news/List?p={page:20:1}&prod=news&ymd=&m=,전체기사 목록(오프셋 20)
+매일경제,mk.co.kr,daily_member,1,"render:https://www.mk.co.kr/news/{sec:economy,business,society,world,realestate,stock,politics,it,culture,sports}/",섹션 10개를 브라우저 '더보기'(_CP/855)로 펼침 — 직접 호출은 Cloudflare가 404
+매일신문,imaeil.com,daily_member,1,,
+머니투데이,mt.co.kr,daily_member,1,,
+문화일보,munhwa.com,daily_member,1,-,지면 명단은 munhwa.co.kr; 최신기사 페이지가 6쪽 이후 스크립트 묶음 → idscan·사이트맵
+부산일보,busan.com,daily_member,1,@pubtime https://www.busan.com/commonFunc/frontPaging.php @post:dataset_filename=2018/12/11/164_170_1_article_list.json&html_idx=164&control_type=A&directory_type=news&page={page}&view_page_type=1,전체기사(/all) 쪽 넘김 POST를 직접 호출; code 날짜는 작성일(12/1 비큐AI 대조) → @pubtime. 목록 JSON 30~40분 늦게 갱신
+브릿지경제,viva100.com,daily_member,1,/list/10?page={page},전체기사 목록(쪽당 20건)
+서울경제,sedaily.com,daily_member,1,,지면 명단은 sed.co.kr
+서울신문,seoul.co.kr,daily_member,1,"/newsList/{sec:politics,society,economy,international,life,plan,peoples,sport,culture}/?page={page}",상위 섹션 9개 목록 합침
+세계일보,segye.com,daily_member,1,/boxTemplate/newsList/box/newsList.do?dataPath=0101000000000&dataId=0101000000000&listSize=50&naviSize=10&page={page}&dataType=list,목록 본문을 스크립트가 newsList.do 로 불러옴 → 그 주소를 직접 넘김(50건씩)
+스포츠서울,sportsseoul.com,daily_member,1,,
+스포츠조선,sportschosun.com,daily_member,1,,지면 명단은 sportschosun.com
+아시아경제,asiae.co.kr,daily_member,1,,robots.txt 차단
+아주경제,ajunews.com,daily_member,1,"/{sec:china,ai/news,industry,investment,economy,politics,society,global,cultureentertainment,presskit}?page={page}",상위 섹션 10개 목록 합침
+영남일보,yeongnam.com,daily_member,1,"@pubtime /web/gisa_list.php?page={page} | /web/section.php?ncid={sec:N02,N03,N04,N05,N06,N07,N08,N09,N32,N33}&page={page}",최신기사+섹션 목록. URL 날짜는 입력일이고 지면 기사는 다음날 06:00 게시라 @pubtime
+울산매일,iusm.co.kr,daily_member,1,,
+이데일리,edaily.co.kr,daily_member,1,/News/realtimenews?tab=0&page={page} @js:View\('(\d+)'=>/News/Read?newsId={1}&mediaCodeNo=257,"실시간 목록(페이지당 40건, 기사 링크가 스크립트 호출이라 @js 규칙으로 변환)"
+인천일보,incheonilbo.com,daily_member,1,,
+전라일보,jeollailbo.com,daily_member,1,,
+전북도민일보,domin.co.kr,daily_member,1,,
+전북일보,jjan.kr,daily_member,1,,
+전자신문,etnews.com,daily_member,1,@pubtime /news/section.html?page={page},"지면 명단은 etnews.co.kr; 전체 최신 목록(페이지당 15건); URL 번호 날짜는 작성일, 몇 주 전 번호도 당일 게시(12/1 비큐AI 대조) → @pubtime"
+제주일보,jejunews.com,daily_member,1,,온라인 명칭 제주데일리뉴스
+조선일보,chosun.com,daily_member,1,https://www.chosun.com/pf/api/v3/content/fetch/story-feed?query=%7B%22excludeSections%22%3A%22/english%2C/jp%22%2C%22includeContentTypes%22%3A%22story%22%2C%22offset%22%3A{page:50:0}%2C%22size%22%3A50%7D&_website=chosun,"최신 기사 피드 API(story-feed, 50건씩). 영문·일문 번역판(/english,/jp) 제외"
+중도일보,joongdo.co.kr,daily_member,1,@pubtime,key 날짜는 작성일(12/1 비큐AI 대조) → @pubtime
+중부매일,jbnews.com,daily_member,1,,
+중부일보,joongboo.com,daily_member,1,,
+중앙일보,joongang.co.kr,daily_member,1,,
+충청투데이,cctoday.co.kr,daily_member,1,,
+코리아타임스,koreatimes.co.kr,daily_member,1,render:https://www.koreatimes.co.kr/latest,영문; Latest 목록을 브라우저로 쪽 넘김
+파이낸셜뉴스,fnnews.com,daily_member,1,"@capped /newsflash?page={page} | /section/{sec:001001000,001001002,001001003,001001004,001001005,001001006,001002000,001002002,001002003,001002004,001003000,001003002,001003003,001003006,001004000,002001000,002001002002,002002000,002003000,002003001,002003002,002003003,002003004,002004001,002004002005,002005001,002005004,002005006,002006000,002007000,002008000,002008001,002010000,003001000,003002000,004002000,005000000,005001000,005002000,005003000,012001000}?page={page}",실시간·섹션 목록이 5쪽(약 200건)까지만 열려 사이트맵이 주 경로(@capped)
+한겨레,hani.co.kr,daily_member,1,/arti?page={page},전체기사 목록(자동탐지 실패해 고정)
+한국경제,hankyung.com,daily_member,1,-,/all-news 2쪽부터 방화벽 403(robots는 허용) → 사이트맵
+한국일보,hankookilbo.com,daily_member,1,"render:https://www.hankookilbo.com/news/{sec:politics,economy,society,world,culture,sports,opinion}",섹션 7개를 브라우저로 쪽 넘김(스크립트 페이지)
+헤럴드경제,biz.heraldcorp.com,daily_member,1,,
+경기도민일보미디어,kgdm.co.kr,daily_nonmember,1,,
+경기매일,kgmail.kr,daily_nonmember,1,,
+경기신문,kgnews.co.kr,daily_nonmember,1,,
+경남도민일보,idomin.com,daily_nonmember,1,,공유 서버(211.188.51.206). 서버가 중간 인증서를 빠뜨림 → certs/intermediates.pem 으로 보완(검증 유지)
+경남매일,gnmaeil.com,daily_nonmember,1,,
+경도신문,kyungdosinmoon.com,daily_nonmember,1,,
+경북신문,kbsm.net,daily_nonmember,1,,
+경상매일신문,ksmnews.co.kr,daily_nonmember,1,,
+경인매일,kmaeil.com,daily_nonmember,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+경인종합일보,jonghapnews.com,daily_nonmember,1,,
+광남신문,gjdream.com,daily_nonmember,1,,
+광남일보,gwangnam.co.kr,daily_nonmember,1,"http://www.gwangnam.co.kr/section.php?sid={sec:5,4,10,67,3,2,16,15,13,84,186,199,66,70,69,200,24,23,17,185,90,18,19,191,153,38,37,71,104,187}&page={page}",전체 목록이 없어 섹션 목록(첫 화면 메뉴 순 30개)을 합침. 기사 번호 앞 10자리가 유닉스 시각
+광주매일신문,kjdaily.com,daily_nonmember,1,"http://www.kjdaily.com/section.php?sid={sec:268,2,260,3,5,33,32,62,146,240,4,270,7,255,6,73,127,249,202,243,36,52,222,223,156,185,134,206,215,229}&page={page}",전체 목록이 없어 섹션 목록(첫 화면 메뉴 순 30개)을 합침. 기사 번호 앞 10자리가 유닉스 시각
+광주타임즈,gjtnews.com,daily_nonmember,1,,
+국방일보,kookbang.dema.mil.kr,daily_nonmember,1,/newsWeb/main.do,정부 도메인 접근 정책 확인
+금강일보,ggilbo.com,daily_nonmember,1,,
+기호일보,kihoilbo.co.kr,daily_nonmember,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+남도일보,namdonews.com,daily_nonmember,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+내외일보,naewoeilbo.com,daily_nonmember,1,,
+농민신문,nongmin.com,daily_nonmember,1,"@pubtime /{sec:list/10,list/49,list/50,list/51,list/52,list/53,list/54,list/55,list/56,list/57,list/120,list/121,list/130,list/131,list/19,list/20,list/21,list/22,list/23,list/118}?page={page}",섹션 목록 합침(기사 페이지 분류 링크에서 수집). 목록이 게시 시각순이라 @pubtime
+대경일보,dkilbo.com,daily_nonmember,1,,
+대구신문,idaegu.co.kr,daily_nonmember,1,,
+도민일보,dmilbo.com,daily_nonmember,1,,
+동방일보,dongbangilbo.co.kr,daily_nonmember,1,,
+동양일보,dynews.co.kr,daily_nonmember,1,,
+디지털타임스,dt.co.kr,daily_nonmember,1,,
+매일노동뉴스,labortoday.co.kr,daily_nonmember,1,,
+매일일보,m-i.kr,daily_nonmember,1,,
+메트로경제,metroseoul.co.kr,daily_nonmember,1,"@pubtime /list/{sec:14,19,20,27,203,206,219,224,229,231}?page={page}",섹션 목록 합침(쪽당 10건). URL 날짜는 입력일이라 @pubtime
+무등일보,mdilbo.com,daily_nonmember,1,,
+삼다일보,samdailbo.com,daily_nonmember,1,,
+새전북신문,sjbnews.com,daily_nonmember,1,https://www.sjbnews.com/ @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EA%B1%B4%EA%B0%95 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EA%B2%BD%EC%A0%9C @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EA%B3%BC%ED%95%99 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EA%B5%90%EC%9C%A1 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EA%B8%B0%ED%9A%8D @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EB%AC%B8%ED%99%94 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%82%AC%EC%84%A4 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%82%AC%ED%9A%8C @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%8A%A4%ED%8F%AC%EC%B8%A0 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%97%B0%EC%98%88 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%9D%B8%EB%AC%BC @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%A0%95%EC%B9%98 @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%B9%BC%EB%9F%BC @attr:data-id=>/news/news.php?number={1} | https://www.sjbnews.com/?cata=%EC%A7%80%EC%97%AD @attr:data-id=>/news/news.php?number={1},쪽 넘김 없음: 첫 화면 + 분야 14개(각 최신 50건) 합침. 링크가 data-id 속성이라 @attr
+서울일보,seoulilbo.com,daily_nonmember,1,,
+수도권일보,sudokwon.com,daily_nonmember,1,"http://www.sudokwon.com/section.php?sid={sec:10,21,23,14,19,2,3,4,5,31,6,7,8,32,9,11,12,25,33,34,35,13,15,16,17,18,20,36,22}&page={page}",https 인증서가 자체 서명이라 http 로 접속. 섹션 목록 합침
+수도일보,sudoilbo.news,daily_nonmember,1,,도메인 만료(expireddomains.com 으로 이동)
+스카이데일리,skyedaily.com,daily_nonmember,1,,
+스포츠경향,sports.khan.co.kr,daily_nonmember,1,,
+스포츠동아,sports.donga.com,daily_nonmember,1,https://sports.donga.com/news?p={page:20:1},실시간 뉴스(오프셋 20)
+시대일보,sidaeilbo.co.kr,daily_nonmember,1,,
+시민일보,siminilbo.co.kr,daily_nonmember,1,,
+신아일보,shinailbo.co.kr,daily_nonmember,1,,
+아시아일보,asiailbo.co.kr,daily_nonmember,1,,robots.txt 차단
+아시아타임즈,asiatime.co.kr,daily_nonmember,1,"@pubtime /{sec:list/83,list/99,list/84,list/98,list/85,list/88,list/91,list/86,list/105,list/106,list/107,list/51,list/53,list/52,list/54,list/25,list/9,list/10,list/7,list/111,list/112,list/12,list/100,list/13,list/14,list/40,list/43,list/41,list/45,list/42,list/102,list/46,list/44,list/11,list/17,list/16,list/24,list/22,list/18,list/159,list/97}?page={page}",첫 화면 섹션 목록 합침. 지면 기사 다음날 06:00 게시라 @pubtime
+아시아투데이,asiatoday.co.kr,daily_nonmember,1,,
+에너지경제,ekn.kr,daily_nonmember,1,,
+울산광역매일,kyilbo.com,daily_nonmember,1,,
+울산신문,ulsanpress.net,daily_nonmember,1,,
+울산제일일보,ujeil.com,daily_nonmember,1,,
+이투데이,etoday.co.kr,daily_nonmember,1,"/{sec:market,finance,real-estate,industry,economy,global,politics,society,opinion,culture-life}?page={page}",상위 섹션 10개 목록 합침
+일간스포츠,isplus.com,daily_nonmember,1,"https://isplus.com/article/list/isp_SC001000000?returnType=ajax&limit=10&page={page} @attr:""aid""=>https://isplus.com/article/view/{1}",'전체뉴스' 더보기가 부르는 JSON(?returnType=ajax). 기사 ID 앞 8자리가 날짜. 구 isplus.joins.com
+일간투데이,dtoday.co.kr,daily_nonmember,1,,
+전국매일신문,jeonmae.co.kr,daily_nonmember,1,,
+전남매일,jndn.com,daily_nonmember,1,"http://www.jndn.com/section.php?sid={sec:220,3,93,94,114,221,4,23,95,96,97,98,99,100,112,113,148,222,5,12,101,68,102,49,223,6,115,103,210,159}&page={page}",전체 목록이 없어 섹션 목록(첫 화면 메뉴 순 30개)을 합침. 기사 번호 앞 10자리가 유닉스 시각
+전남일보,jnilbo.com,daily_nonmember,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+전라매일,jlmaeil.com,daily_nonmember,1,,
+전민일보,jeonmin.co.kr,daily_nonmember,1,,
+전북중앙,jjn.co.kr,daily_nonmember,1,,
+전북타임스,jeonbuktimes.co.kr,daily_nonmember,1,,
+전주일보,jjilbo.co.kr,daily_nonmember,1,,
+제민일보,jemin.com,daily_nonmember,1,,
+천지일보,newscj.com,daily_nonmember,1,,
+충남일보,chungnamilbo.co.kr,daily_nonmember,1,,
+충북일보,inews365.com,daily_nonmember,1,,
+충청매일,ccdn.co.kr,daily_nonmember,1,,
+충청신문,dailycc.net,daily_nonmember,1,,
+충청일보,ccdailynews.com,daily_nonmember,1,,
+충청타임즈,cctimes.kr,daily_nonmember,1,,
+코리아중앙데일리,koreajoongangdaily.com,daily_nonmember,1,"/{sec:korea,business,lifestyle,entertainment,sports,opinion,world}?start={page:16:1}",영문. 상위 섹션 7개 목록(start 오프셋 16) 합침
+코리아헤럴드,koreaherald.com,daily_nonmember,1,,영문
+한라일보,ihalla.com,daily_nonmember,1,,지면 명단은 hallailbo.co.kr
+한스경제,hansbiz.co.kr,daily_nonmember,1,,
+거제신문,geojenews.co.kr,weekly,1,,
+기자협회보,journalist.or.kr,weekly,1,-,전체기사 목록은 robots.txt 금지 → 기사 순번 ID 스캔
+더스쿠프,thescoop.co.kr,weekly,1,,
+마을신문금천in,gcinnews.com,weekly,1,,
+백세시대,100ssd.co.kr,weekly,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+법률신문,lawtimes.co.kr,weekly,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+시사저널,sisajournal.com,weekly,1,,
+시사IN,sisain.co.kr,weekly,1,,
+약사공론,kpanews.co.kr,weekly,1,,공유 서버(211.188.51.206). 2026-11-22 차단 풀림 — 같은 서버 8곳이라 요청 간격 엄수
+일요시사,ilyosisa.co.kr,weekly,1,,
+주간경향,weekly.khan.co.kr,weekly,1,,
+주간조선,weekly.chosun.com,weekly,1,,
+중앙SUNDAY,joongang.co.kr,weekly,0,/sunday,중앙일보 수집분에 포함되어 비활성
+프라임경제신문,newsprime.co.kr,weekly,1,,
+뉴스1,news1.kr,online_only,1,"https://rest.news1.kr/v6/section/{sec:politics,society,economy,world,local,diplomacy,nk,finance,industry,realestate,it-science,life-culture,entertain,sports,bio}/latest?start={page}&limit=50",통신; 섹션별 최신 API를 합침(breakingnews-latest는 속보만이라 제외)
+연합뉴스,yna.co.kr,online_only,1,"/news/{page} | /{sec:politics,north-korea,economy,market-plus,industry,society,local,international,culture,health,entertainment,sports,people}/all/{page}",통신; 전체 목록은 20쪽(약 500건)까지만 열려 섹션 목록을 합침
+뉴시스,newsis.com,online_only,1,/realnews/?cid=realnews&day=today&page={page} | /world/list?cid=10100&scid=10101&page={page} | /world/list?cid=10100&scid=10102&page={page} | /world/list?cid=10100&scid=10103&page={page} | /world/list?cid=10100&scid=10104&page={page} | /world/list?cid=10100&scid=10105&page={page} | /world/list?cid=10100&scid=10106&page={page} | /world/list?cid=10100&scid=10111&page={page} | /world/list?cid=10100&scid=10112&page={page} | /society/list?cid=10200&scid=10201&page={page} | /society/list?cid=10200&scid=10202&page={page} | /society/list?cid=10200&scid=10203&page={page} | /society/list?cid=10200&scid=10204&page={page} | /society/list?cid=10200&scid=10205&page={page} | /society/list?cid=10200&scid=10206&page={page} | /society/list?cid=10200&scid=10207&page={page} | /society/list?cid=10200&scid=10217&page={page} | /society/list?cid=10200&scid=10219&page={page} | /society/list?cid=10200&scid=10221&page={page} | /pol/list?cid=10300&scid=10312&page={page} | /politic/list?cid=10300&scid=10301&page={page} | /politic/list?cid=10300&scid=10302&page={page} | /politic/list?cid=10300&scid=10303&page={page} | /politic/list?cid=10300&scid=10304&page={page} | /politic/list?cid=10300&scid=10305&page={page} | /politic/list?cid=10300&scid=10306&page={page} | /politic/list?cid=10300&scid=10332&page={page} | /eco/list/?cid=10400&scid=10430&page={page} | /economy/list?cid=10400&scid=10401&page={page} | /economy/list?cid=10400&scid=10405&page={page} | /economy/list?cid=10400&scid=10410&page={page} | /economy/list?cid=10400&scid=10440&page={page} | /sports/list?cid=10500&scid=10501&page={page} | /sports/list?cid=10500&scid=10502&page={page} | /sports/list?cid=10500&scid=10503&page={page} | /sports/list?cid=10500&scid=10504&page={page} | /sports/list?cid=10500&scid=10505&page={page} | /sports/list?cid=10500&scid=10506&page={page} | /sports/list?cid=10500&scid=10522&page={page} | /sports/list?cid=10500&scid=10523&page={page} | /entertainment/list?cid=10600&scid=10601&page={page} | /entertainment/list?cid=10600&scid=10602&page={page} | /entertainment/list?cid=10600&scid=10603&page={page} | /entertainment/list?cid=10600&scid=10604&page={page} | /entertainment/list?cid=10600&scid=10605&page={page} | /entertainment/list?cid=10600&scid=10609&page={page} | /entertainment/list?cid=10600&scid=10610&page={page} | /entertainment/list?cid=10600&scid=10611&page={page} | /culture/list?cid=10700&scid=10701&page={page} | /culture/list?cid=10700&scid=10702&page={page} | /culture/list?cid=10700&scid=10704&page={page} | /culture/list?cid=10700&scid=10705&page={page} | /culture/list?cid=10700&scid=10706&page={page} | /culture/list?cid=10700&scid=10731&page={page} | /culture/list?cid=10700&scid=11802&page={page} | /region/list?cid=10800&scid=10805&page={page} | /region/list?cid=10800&scid=10806&page={page} | /region/list?cid=10800&scid=10807&page={page} | /region/list?cid=10800&scid=10808&page={page} | /region/list?cid=10800&scid=10809&page={page} | /region/list?cid=10800&scid=10810&page={page} | /region/list?cid=10800&scid=10811&page={page} | /region/list?cid=10800&scid=10812&page={page} | /region/list?cid=10800&scid=10813&page={page} | /region/list?cid=10800&scid=10814&page={page} | /region/list?cid=10800&scid=10818&page={page} | /region/list?cid=10800&scid=10899&page={page} | /business/list?cid=13000&scid=10402&page={page} | /business/list?cid=13000&scid=10408&page={page} | /business/list?cid=13000&scid=10409&page={page} | /business/list?cid=13000&scid=10414&page={page} | /business/list?cid=13000&scid=10433&page={page} | /business/list?cid=13000&scid=10435&page={page} | /business/list?cid=13000&scid=10447&page={page} | /business/list?cid=13000&scid=11209&page={page} | /business/list?cid=13000&scid=11801&page={page} | /business/list?cid=13000&scid=13001&page={page} | /health/list?cid=13100&scid=10434&page={page} | /health/list?cid=13100&scid=13003&page={page} | /health/list?cid=13100&scid=13004&page={page} | /health/list?cid=13100&scid=13005&page={page} | /health/list?cid=13100&scid=13006&page={page} | /health/list?cid=13100&scid=13007&page={page} | /health/list?cid=13100&scid=13008&page={page} | /health/list?cid=13100&scid=13101&page={page} | /health/list?cid=13100&scid=13102&page={page} | /health/list?cid=13100&scid=13104&page={page} | /health/list?cid=13100&scid=13105&page={page} | /health/list?cid=13100&scid=13111&page={page} | /metro/list?cid=14000&scid=10801&page={page} | /metro/list?cid=14000&scid=10802&page={page} | /metro/list?cid=14000&scid=10803&page={page} | /metro/list?cid=14000&scid=10804&page={page} | /metro/list?cid=14000&scid=10817&page={page} | /metro/list?cid=14000&scid=14001&page={page} | /money/list?cid=15000&scid=10403&page={page} | /money/list?cid=15000&scid=10404&page={page} | /money/list?cid=15000&scid=10416&page={page} | /money/list?cid=15000&scid=10441&page={page} | /money/list?cid=15000&scid=15001&page={page} | /money/list?cid=15000&scid=15002&page={page} | /money/list?cid=15000&scid=15003&page={page} | /money/list?cid=15000&scid=15004&page={page} | /money/list?cid=15000&scid=15005&page={page},통신; 실시간 목록은 당일·22쪽까지라 하위 섹션 목록(약 100개)을 합침
+뉴스핌,newspim.com,online_only,1,render:https://www.newspim.com/news/lists?category_cd=1,통신; 최신뉴스(스크립트 페이지 번호)
+국제뉴스,gukjenews.com,online_only,1,,통신
+쿠키뉴스,kukinews.com,online_only,1,"/article/list/{sec:kuk001000000,kuk002000000,kuk003000000,kuk004000000,kuk005000000,kuk008000000,kuk009000000,kuk024000000,kuk025000000}?&page={page}",상위 섹션 9개 목록 합침
+경제일보,kyungjeilbo.com,online_only,1,"/{sec:finance,industry,retail,economy,financialanalysis,politics,people,world,issue,kwave,deepinsight}?page={page}",섹션 11개 목록 합침
+우리뉴스,woorinews.co.kr,online_only,1,,
+비즈엠,biz-m.kr,online_only,1,/main/index.php,2026-11 기준 사이트 접속 불가
+헬스중앙,jhealthmedia.joins.com,online_only,1,,구 도메인 가능성(리다이렉트 확인)
