@@ -65,6 +65,7 @@ input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); f
 :root[data-theme="dark"] .primary { color: #10161f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .primary { color: #10161f; } }
 .primary:disabled { opacity: .45; cursor: not-allowed; }
+#reset { padding: 9px 16px; font-size: 14px; }
 #status { font-size: 13px; color: var(--muted); width: 100%; }
 #status.err { color: var(--warn); }
 .guide { max-width: 1100px; margin: 0 auto 4px; padding: 0 16px; }
@@ -168,6 +169,7 @@ input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); f
 <div class="bar">
   <div class="bar-in">
     <div class="sum" id="sum"></div>
+    <button class="chip" id="reset" title="날짜·서약사 선택·검색을 처음 상태로">초기화</button>
     <button class="primary" id="dl" disabled>xlsx 내려받기</button>
     <div id="status"></div>
   </div>
@@ -451,6 +453,16 @@ $("selAll").addEventListener("click", () => { Object.keys(SITE).forEach(d => sel
 $("selNone").addEventListener("click", () => { selected.clear(); refresh(); });
 $("selHas").addEventListener("click", () => { const c = countsInRange(); selected = new Set(Object.keys(SITE).filter(d => c[d])); refresh(); });
 $("dl").addEventListener("click", download);
+$("reset").addEventListener("click", () => {
+  setRange("last");
+  selected = new Set(Object.keys(SITE));
+  $("q").value = "";
+  document.querySelectorAll(".sites.closed").forEach(l => l.classList.remove("closed"));
+  document.querySelectorAll(".toggle").forEach(t => t.textContent = "접기");
+  $("status").textContent = ""; $("status").className = "";
+  refresh();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 init();
 </script>
 </body>
