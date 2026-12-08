@@ -25,6 +25,11 @@ docs/
 ```
 
 gh-pages 는 매번 이력 없이 한 커밋으로 덮어써서 저장소 용량이 쌓이지 않는다.
+
+**접속 비밀번호**: Pages 에는 데이터를 `.env` 의 `KPEC_WEB_PASSWORD`(8자 이상)로 암호화해서만 올린다
+(`docs/encrypt_data.py`, PBKDF2-SHA256 60만 회 → AES-256-GCM). 페이지는 비밀번호를 받아 브라우저에서 푼다.
+비밀번호가 없으면 publish_pages.sh 는 업로드하지 않는다. 비밀번호를 바꾸면 다음 업로드부터 새 비밀번호만 통한다.
+로컬 `docs/data/` 와 단일 파일판 `docs/dist/` 는 암호화하지 않으므로 밖으로 내보낼 때 주의.
 GitHub 설정: **Settings → Pages → Deploy from a branch → `gh-pages` / `(root)`**
 
 ## 로컬에서 보기

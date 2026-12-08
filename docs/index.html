@@ -80,6 +80,14 @@ input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); f
 .site.off span.name { color: var(--zero); }
 .legend { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -4px 0 12px; }
 .legend span { display: inline-flex; gap: 6px; align-items: center; }
+#lock { max-width: 420px; margin: 24px auto; }
+#lock form { display: grid; gap: 10px; }
+#lock input[type=password] { width: 100%; padding: 10px 12px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+#lock .row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+#lockMsg { font-size: 13px; min-height: 1.5em; color: var(--warn); }
+.locked main, .locked .bar { display: none; }
+#logout { margin-left: 8px; font-size: 12px; padding: 2px 8px; }
 </style>
 </head>
 <body>
@@ -115,6 +123,15 @@ input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); f
     </ul>
   </details>
 </div>
+<section class="panel" id="lock" hidden>
+  <h2>비밀번호</h2>
+  <form id="lockForm">
+    <input type="password" id="pw" autocomplete="current-password" placeholder="접속 비밀번호" required>
+    <label class="row"><input type="checkbox" id="remember"> 이 브라우저에서 기억하기 (공용 PC에서는 끄세요)</label>
+    <button class="primary" type="submit" id="unlockBtn">열기</button>
+    <div id="lockMsg"></div>
+  </form>
+</section>
 <main>
   <section class="panel" id="datePanel">
     <h2>게시일 범위</h2>
@@ -178,17 +195,78 @@ function countsInRange() {
   return c;
 }
 
+// ── 암호화 모드(GitHub Pages): data/meta.json 이 있으면 데이터가 비밀번호로 암호화돼 있다
+//    키 = PBKDF2-SHA256(비밀번호, salt, iter) → AES-256-GCM, 파일 = IV(12) + 암호문 (docs/encrypt_data.py)
+let META = null, KEY = null;
+const keyName = () => "kpec_key_" + META.salt;
+async function importRaw(raw) { return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+async function deriveKey(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const salt = Uint8Array.from(atob(META.salt), c => c.charCodeAt(0));
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: META.iter }, base, 256));
+}
+async function decrypt(buf) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, KEY, buf.slice(12)));
+}
+async function fetchBytes(path) {
+  const r = await fetch(DATA + path, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${path} ${r.status}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
+const store = { get: k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch { return null; } },
+  set: (k, v, keep) => { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch {} },
+  clear: () => { try { for (const s of [sessionStorage, localStorage]) Object.keys(s).filter(k => k.startsWith("kpec_key_")).forEach(k => s.removeItem(k)); } catch {} } };
+const b64 = u => btoa(String.fromCharCode(...u));
+
+async function tryUnlock(raw, keep) {
+  KEY = await importRaw(raw);
+  const idx = JSON.parse(new TextDecoder().decode(await decrypt(await fetchBytes("index.json.enc"))));  // 틀리면 여기서 예외
+  store.set(keyName(), b64(raw), keep);
+  return idx;
+}
+
+async function loadIndex() {
+  if (EMB) return EMB.index;
+  try { META = await (await fetch(DATA + "meta.json", { cache: "no-cache" })).json(); } catch { META = null; }
+  if (!META) return await (await fetch(DATA + "index.json", { cache: "no-cache" })).json();
+  const saved = store.get(keyName());
+  if (saved) {
+    try { return await tryUnlock(Uint8Array.from(atob(saved), c => c.charCodeAt(0)), !!localStorage.getItem(keyName())); }
+    catch { store.clear(); }
+  }
+  document.body.classList.add("locked"); $("lock").hidden = false; $("pw").focus();
+  $("meta").textContent = "비밀번호를 입력하면 자료가 열립니다.";
+  return new Promise(resolve => {
+    $("lockForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("unlockBtn").disabled = true; $("lockMsg").textContent = "확인 중…";
+      try {
+        const idx = await tryUnlock(await deriveKey($("pw").value), $("remember").checked);
+        document.body.classList.remove("locked"); $("lock").hidden = true; $("pw").value = "";
+        resolve(idx);
+      } catch { $("lockMsg").textContent = "비밀번호가 맞지 않습니다."; }
+      finally { $("unlockBtn").disabled = false; }
+    });
+  });
+}
+
 async function init() {
   try {
-    IDX = EMB ? EMB.index : await (await fetch(DATA + "index.json", { cache: "no-cache" })).json();
+    IDX = await loadIndex();
   } catch (e) {
-    $("meta").textContent = "data/index.json 을 읽지 못했습니다. web/build_data.py 를 먼저 실행하고, 파일을 직접 열지 말고 웹 서버로 여세요.";
+    $("meta").textContent = "자료(data/)를 읽지 못했습니다. docs/build_data.py 를 먼저 실행하고, 파일을 직접 열지 말고 웹 서버로 여세요.";
     return;
   }
   dayKeys = Object.keys(IDX.days).sort();
   IDX.sites.forEach(s => { if (s.level !== "제외") { SITE[s.domain] = s; selected.add(s.domain); } });
   if (IDX.schedule) { $("gTime").textContent = IDX.schedule.time; $("gKeep").textContent = IDX.schedule.keep_days; }
   $("meta").textContent = `보관 중인 수집일 ${dayKeys.length}일 (${dayKeys[0] || "-"} ~ ${dayKeys.at(-1) || "-"}) · 서약사 ${IDX.sites.length}곳 · 데이터 갱신 ${IDX.generated}`;
+  if (META) {
+    const b = document.createElement("button"); b.id = "logout"; b.className = "chip"; b.textContent = "잠그기";
+    b.title = "이 브라우저에 기억된 비밀번호를 지우고 잠급니다";
+    b.onclick = () => { store.clear(); location.reload(); };
+    $("meta").appendChild(b);
+  }
   if (dayKeys.length) { $("from").min = $("to").min = dayKeys[0]; $("from").max = $("to").max = dayKeys.at(-1); }
   setRange("last");
   buildGroups();
@@ -278,7 +356,8 @@ function refresh() {
 
 async function loadDay(day) {
   const buf = EMB ? Uint8Array.from(atob(EMB.days[day]), c => c.charCodeAt(0))
-    : new Uint8Array(await (await fetch(`${DATA}days/${day}.json.gz`)).arrayBuffer());
+    : META ? await decrypt(await fetchBytes(`days/${day}.json.gz.enc`))
+    : await fetchBytes(`days/${day}.json.gz`);
   let text;
   if (buf[0] === 0x1f && buf[1] === 0x8b) {   // 서버가 gzip 을 풀어 주지 않은 경우
     const s = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
