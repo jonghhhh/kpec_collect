@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서약사 기사 내려받기</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --line: #e2e5ea; --text: #1b1f24; --muted: #6a7380;
+  --accent: #2f5597; --accent-soft: #e8eef8; --warn: #a15c00; --zero: #b4bac3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171b; --panel: #1c2026; --line: #2d333b; --text: #e6e9ee; --muted: #98a1ad;
+    --accent: #7ea6e8; --accent-soft: #233148; --warn: #e0a44a; --zero: #555d68;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171b; --panel: #1c2026; --line: #2d333b; --text: #e6e9ee; --muted: #98a1ad;
+  --accent: #7ea6e8; --accent-soft: #233148; --warn: #e0a44a; --zero: #555d68;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+header { padding: 20px 16px 8px; max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 13px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 120px; display: grid; gap: 16px;
+  grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { main { grid-template-columns: 320px minmax(0, 1fr); align-items: start; }
+  #datePanel { position: sticky; top: 16px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.panel h2 { font-size: 15px; margin: 0 0 12px; }
+label.field { display: block; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+input[type=date], input[type=search] { width: 100%; padding: 8px 10px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; margin-top: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+button { font: inherit; cursor: pointer; border-radius: 6px; }
+.chip { padding: 4px 10px; font-size: 13px; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+.chip:hover { border-color: var(--accent); }
+.daylist { font-size: 13px; color: var(--muted); }
+.daylist b { color: var(--text); font-weight: 600; }
+.daylist .miss { color: var(--warn); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar input[type=search] { flex: 1 1 200px; margin: 0; }
+.group { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+.ghead { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--accent-soft); }
+.ghead label { flex: 1; font-weight: 600; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ghead .meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.toggle { background: none; border: 0; color: var(--muted); padding: 2px 6px; font-size: 13px; }
+.sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 12px; padding: 8px 12px 12px; }
+.sites.closed { display: none; }
+.site { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 14px; cursor: pointer; min-width: 0; }
+.site span.n { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.site span.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site.zero span { color: var(--zero); }
+.site.hidden { display: none; }
+input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); flex: none; margin: 0; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line);
+  padding: 12px 16px; }
+.bar-in { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar .sum { flex: 1 1 260px; font-size: 14px; }
+.bar .sum b { font-variant-numeric: tabular-nums; }
+.primary { background: var(--accent); color: #fff; border: 0; padding: 10px 20px; font-weight: 600; }
+:root[data-theme="dark"] .primary { color: #10161f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .primary { color: #10161f; } }
+.primary:disabled { opacity: .45; cursor: not-allowed; }
+#reset { padding: 9px 16px; font-size: 14px; }
+#status { font-size: 13px; color: var(--muted); width: 100%; }
+#status.err { color: var(--warn); }
+.guide { max-width: 1100px; margin: 0 auto 4px; padding: 0 16px; }
+.guide details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.guide summary { cursor: pointer; font-weight: 600; }
+.guide ul { margin: 10px 0 2px; padding-left: 20px; }
+.guide li { margin: 4px 0; }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; white-space: nowrap; flex: none; }
+.badge.l-sm { color: var(--accent); }
+.badge.l-no, .badge.l-part { color: var(--warn); }
+.badge.l-ex { color: var(--muted); }
+.site.off { cursor: default; }
+.site.off span.name { color: var(--zero); }
+.legend { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -4px 0 12px; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+#lock { max-width: 420px; margin: 24px auto; }
+#lock form { display: grid; gap: 10px; }
+#lock input[type=password] { width: 100%; padding: 10px 12px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+#lock .row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+#lockMsg { font-size: 13px; min-height: 1.5em; color: var(--warn); }
+.locked main, .locked .bar { display: none; }
+#logout { margin-left: 8px; font-size: 12px; padding: 2px 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>서약사 기사 내려받기</h1>
+  <div class="sub" id="meta">데이터 불러오는 중…</div>
+</header>
+<div class="guide">
+  <details open>
+    <summary>이 페이지는 무엇인가요?</summary>
+    <ul>
+      <li>한국신문윤리위원회 서약사가 <b>자기 웹사이트에 게시한 기사 전체</b>(제목·URL·게시일)를 날짜별로 모아 둔 자료입니다. RSS가 아니라 각 사이트의 전체기사 목록을 기준으로 수집합니다.</li>
+      <li>수집 PC가 <b>매일 <span id="gTime">05:10</span>(KST)에 전날 하루치</b>를 수집해 이 사이트에 올립니다. 평일은 끝나기까지 약 2시간 반~3시간이 걸려 보통 <b>오전 8시</b> 전후로 전날분이 반영됩니다(수집 PC가 꺼져 있던 날은 늦거나 빠질 수 있습니다).</li>
+      <li><b>최근 <span id="gKeep">30</span>일</b>분만 보관하며, 그보다 오래된 날짜는 자동 삭제됩니다.</li>
+      <li>아래에서 <b>게시일 범위</b>와 <b>서약사</b>(유형별 전체 또는 개별)를 고른 뒤 <b>xlsx 내려받기</b>를 누르세요. 엑셀은 이 브라우저 안에서 만들어지며, '요약'(매체×날짜 건수·수집 상태)과 '기사'(매체·유형·제목·URL·게시일·발견 경로) 시트로 구성됩니다.</li>
+      <li>서약사 전체를 표시합니다. 일부는 사이트 정책·접속 문제로 <b>수집되지 않거나 일부만</b> 수집됩니다 — 표시(배지)에 마우스를 올리면 사유가 보입니다.</li>
+    </ul>
+  </details>
+  <details style="margin-top:8px">
+    <summary>결과(xlsx) 보는 방법</summary>
+    <ul>
+      <li><b>'발견 경로'</b> 열은 그 기사를 어디서 찾았는지입니다.
+        <ul>
+          <li><b>웹 목록</b>: 신문사 홈페이지의 '전체기사' 게시판을 넘기며 찾은 기사 — 독자에게 실제로 게시된 기사입니다. (<b>웹 목록(브라우저)</b>는 같은 게시판을 브라우저로 열어 읽은 경우)</li>
+          <li><b>사이트맵</b>: 신문사가 검색엔진(네이버·구글)에 보내는 '새 기사 목록표'. 빠진 기사가 없는지 맞춰 보는 보조 자료입니다.</li>
+          <li><b>ID 확인</b>: 기사 번호가 순서대로 붙는 신문사는 그날 번호를 처음부터 끝까지 하나씩 열어 확인했습니다.</li>
+          <li><b>첫 화면</b>: 위 방법이 안 되는 곳은 첫 화면에 걸린 기사만 모았습니다(전수 아님).</li>
+        </ul>
+      </li>
+      <li>여러 개가 함께 적혀 있으면(예: '웹 목록,사이트맵') 양쪽 모두에서 확인된 기사입니다. '사이트맵'만 있으면 홈페이지 게시판에서는 못 찾고 목록표에만 있던 기사입니다(게시판이 몇 쪽까지만 열리는 신문사에서 주로 생김).</li>
+      <li><b>제목이 빈 기사</b>: 게시판·목록표에 제목이 없던 기사는 기사 페이지를 열어 채우는데, 일부 사이트는 그래도 제목을 읽지 못해 비어 있을 수 있습니다. URL을 열면 기사를 볼 수 있습니다.</li>
+      <li><b>최초 수집</b>: 수집 PC가 그 URL을 처음 발견한 시각입니다(기사 게시 시각이 아님).</li>
+    </ul>
+  </details>
+</div>
+<section class="panel" id="lock" hidden>
+  <h2>비밀번호</h2>
+  <form id="lockForm">
+    <input type="password" id="pw" autocomplete="current-password" placeholder="접속 비밀번호" required>
+    <label class="row"><input type="checkbox" id="remember"> 이 브라우저에서 기억하기 (공용 PC에서는 끄세요)</label>
+    <button class="primary" type="submit" id="unlockBtn">열기</button>
+    <div id="lockMsg"></div>
+  </form>
+</section>
+<main>
+  <section class="panel" id="datePanel">
+    <h2>게시일 범위</h2>
+    <label class="field">시작일<input type="date" id="from"></label>
+    <label class="field">종료일<input type="date" id="to"></label>
+    <div class="chips">
+      <button class="chip" data-range="last">최근 수집일</button>
+      <button class="chip" data-range="7">최근 7일</button>
+      <button class="chip" data-range="30">최근 30일</button>
+      <button class="chip" data-range="all">전체 기간</button>
+    </div>
+    <div class="daylist" id="daylist"></div>
+  </section>
+
+  <section class="panel">
+    <h2>서약사</h2>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="매체명·도메인 검색">
+      <button class="chip" id="selAll">전체 선택</button>
+      <button class="chip" id="selNone">전체 해제</button>
+      <button class="chip" id="selHas">기사 있는 매체만</button>
+    </div>
+    <div class="legend">
+      <span>배지 없음: 웹 게시 기사 전수 수집</span>
+      <span><span class="badge l-sm">사이트맵</span>웹 목록이 일부만 열려 뉴스 사이트맵 위주</span>
+      <span><span class="badge l-part">부분</span>첫 화면 등 일부만</span>
+      <span><span class="badge l-no">수집 불가</span>robots 차단·접속 불가</span>
+      <span><span class="badge l-ex">제외</span>다른 매체 수집분에 포함</span>
+    </div>
+    <div id="groups"></div>
+  </section>
+</main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="sum" id="sum"></div>
+    <button class="chip" id="reset" title="날짜·서약사 선택·검색을 처음 상태로">초기화</button>
+    <button class="primary" id="dl" disabled>xlsx 내려받기</button>
+    <div id="status"></div>
+  </div>
+</div>
+
+<!--EMBED-->
+<script src="lib/exceljs.min.js"></script>
+<script>
+const DATA = "data/";
+const SRC_KO = { list: "웹 목록", render: "웹 목록(브라우저)", idscan: "ID 확인", sitemap: "사이트맵", home: "첫 화면" };
+const XL_MAX = 1000000;   // 시트당 기사 행(엑셀 한도 1,048,576)
+// 단일 파일판(build_data.py --bundle): 데이터가 window.KPEC_EMBED 에 들어 있어 서버 없이 열린다
+const EMB = window.KPEC_EMBED || null;
+let IDX, SITE = {}, selected = new Set(), dayKeys = [];
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("ko-KR");
+
+function addDays(s, k) { const d = new Date(s + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
+function rangeDays(a, b) { const out = []; for (let d = a; d <= b; d = addDays(d, 1)) out.push(d); return out; }
+function range() { let a = $("from").value, b = $("to").value; if (a && b && a > b) [a, b] = [b, a]; return [a, b]; }
+function daysInRange() { const [a, b] = range(); return a && b ? dayKeys.filter(d => d >= a && d <= b) : []; }
+function countsInRange() {
+  const c = {};
+  for (const d of daysInRange()) for (const [dom, n] of Object.entries(IDX.days[d])) c[dom] = (c[dom] || 0) + n;
+  return c;
+}
+
+// ── 암호화 모드(GitHub Pages): data/meta.json 이 있으면 데이터가 비밀번호로 암호화돼 있다
+//    키 = PBKDF2-SHA256(비밀번호, salt, iter) → AES-256-GCM, 파일 = IV(12) + 암호문 (docs/encrypt_data.py)
+let META = null, KEY = null;
+const keyName = () => "kpec_key_" + META.salt;
+async function importRaw(raw) { return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+async function deriveKey(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const salt = Uint8Array.from(atob(META.salt), c => c.charCodeAt(0));
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: META.iter }, base, 256));
+}
+async function decrypt(buf) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, KEY, buf.slice(12)));
+}
+async function fetchBytes(path) {
+  const r = await fetch(DATA + path, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${path} ${r.status}`);
+  return new Uint8Array(await r.arrayBuffer());
+}
+const store = { get: k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch { return null; } },
+  set: (k, v, keep) => { try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch {} },
+  clear: () => { try { for (const s of [sessionStorage, localStorage]) Object.keys(s).filter(k => k.startsWith("kpec_key_")).forEach(k => s.removeItem(k)); } catch {} } };
+const b64 = u => btoa(String.fromCharCode(...u));
+
+async function tryUnlock(raw, keep) {
+  KEY = await importRaw(raw);
+  const idx = JSON.parse(new TextDecoder().decode(await decrypt(await fetchBytes("index.json.enc"))));  // 틀리면 여기서 예외
+  store.set(keyName(), b64(raw), keep);
+  return idx;
+}
+
+async function loadIndex() {
+  if (EMB) return EMB.index;
+  try { META = await (await fetch(DATA + "meta.json", { cache: "no-cache" })).json(); } catch { META = null; }
+  if (!META) return await (await fetch(DATA + "index.json", { cache: "no-cache" })).json();
+  const saved = store.get(keyName());
+  if (saved) {
+    try { return await tryUnlock(Uint8Array.from(atob(saved), c => c.charCodeAt(0)), !!localStorage.getItem(keyName())); }
+    catch { store.clear(); }
+  }
+  document.body.classList.add("locked"); $("lock").hidden = false; $("pw").focus();
+  $("meta").textContent = "비밀번호를 입력하면 자료가 열립니다.";
+  return new Promise(resolve => {
+    $("lockForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("unlockBtn").disabled = true; $("lockMsg").textContent = "확인 중…";
+      try {
+        const idx = await tryUnlock(await deriveKey($("pw").value), $("remember").checked);
+        document.body.classList.remove("locked"); $("lock").hidden = true; $("pw").value = "";
+        resolve(idx);
+      } catch { $("lockMsg").textContent = "비밀번호가 맞지 않습니다."; }
+      finally { $("unlockBtn").disabled = false; }
+    });
+  });
+}
+
+async function init() {
+  try {
+    IDX = await loadIndex();
+  } catch (e) {
+    $("meta").textContent = "자료(data/)를 읽지 못했습니다. docs/build_data.py 를 먼저 실행하고, 파일을 직접 열지 말고 웹 서버로 여세요.";
+    return;
+  }
+  dayKeys = Object.keys(IDX.days).sort();
+  IDX.sites.forEach(s => { if (s.level !== "제외") { SITE[s.domain] = s; selected.add(s.domain); } });
+  if (IDX.schedule) { $("gTime").textContent = IDX.schedule.time; $("gKeep").textContent = IDX.schedule.keep_days; }
+  $("meta").textContent = `보관 중인 수집일 ${dayKeys.length}일 (${dayKeys[0] || "-"} ~ ${dayKeys.at(-1) || "-"}) · 서약사 ${IDX.sites.length}곳 · 데이터 갱신 ${IDX.generated}`;
+  if (META) {
+    const b = document.createElement("button"); b.id = "logout"; b.className = "chip"; b.textContent = "잠그기";
+    b.title = "이 브라우저에 기억된 비밀번호를 지우고 잠급니다";
+    b.onclick = () => { store.clear(); location.reload(); };
+    $("meta").appendChild(b);
+  }
+  if (dayKeys.length) { $("from").min = $("to").min = dayKeys[0]; $("from").max = $("to").max = dayKeys.at(-1); }
+  setRange("last");
+  buildGroups();
+  refresh();
+}
+
+function setRange(kind) {
+  if (!dayKeys.length) return;
+  const last = dayKeys.at(-1);
+  let a = last;
+  if (kind === "all") a = dayKeys[0];
+  else if (kind !== "last") a = addDays(last, -(+kind - 1));
+  $("from").value = a; $("to").value = last;
+}
+
+function buildGroups() {
+  const box = $("groups");
+  box.innerHTML = "";
+  for (const g of IDX.groups) {
+    const sites = IDX.sites.filter(s => s.group === g.key);
+    if (!sites.length) continue;
+    const el = document.createElement("div");
+    el.className = "group"; el.dataset.group = g.key;
+    el.innerHTML = `<div class="ghead">
+        <label><input type="checkbox" class="gchk"> ${g.label}</label>
+        <span class="meta"></span><button class="toggle" aria-label="펼치기/접기">접기</button></div>
+      <div class="sites"></div>`;
+    const list = el.querySelector(".sites");
+    for (const s of sites.sort((x, y) => x.name.localeCompare(y.name, "ko"))) {
+      const row = document.createElement("label");
+      const off = s.level === "제외";
+      row.className = "site" + (off ? " off" : ""); row.dataset.domain = off ? "" : s.domain;
+      row.dataset.name = s.name; row.dataset.dom = s.domain;
+      row.title = `${s.name} (${s.domain})` + (s.level !== "전수" ? `\n${s.level}: ${s.why}` : "");
+      const BADGE = { "사이트맵 의존": ["사이트맵", "l-sm"], "부분": ["부분", "l-part"], "수집 불가": ["수집 불가", "l-no"], "제외": ["제외", "l-ex"] };
+      const b = BADGE[s.level];
+      row.innerHTML = `<input type="checkbox"${off ? " disabled" : ""}><span class="name"></span>${b ? `<span class="badge ${b[1]}">${b[0]}</span>` : ""}<span class="n"></span>`;
+      row.querySelector(".name").textContent = s.name;
+      list.appendChild(row);
+      if (off) continue;
+      row.querySelector("input").addEventListener("change", e => {
+        e.target.checked ? selected.add(s.domain) : selected.delete(s.domain); refresh();
+      });
+    }
+    el.querySelector(".gchk").addEventListener("change", e => {
+      const vis = [...list.querySelectorAll(".site:not(.hidden):not(.off)")].map(r => r.dataset.domain);
+      vis.forEach(d => e.target.checked ? selected.add(d) : selected.delete(d)); refresh();
+    });
+    el.querySelector(".toggle").addEventListener("click", e => {
+      const closed = list.classList.toggle("closed"); e.target.textContent = closed ? "펼치기" : "접기";
+    });
+    box.appendChild(el);
+  }
+}
+
+function refresh() {
+  const cnt = countsInRange(), q = $("q").value.trim().toLowerCase();
+  for (const g of document.querySelectorAll(".group")) {
+    let nSel = 0, nAll = 0, art = 0;
+    for (const row of g.querySelectorAll(".site")) {
+      const hit = !q || row.dataset.name.toLowerCase().includes(q) || row.dataset.dom.includes(q);
+      row.classList.toggle("hidden", !hit);
+      if (row.classList.contains("off")) { row.querySelector(".n").textContent = "–"; continue; }
+      const d = row.dataset.domain, n = cnt[d] || 0;
+      row.classList.toggle("zero", n === 0);
+      row.querySelector(".n").textContent = fmt(n);
+      row.querySelector("input").checked = selected.has(d);
+      nAll++; if (selected.has(d)) { nSel++; art += n; }
+    }
+    const chk = g.querySelector(".gchk");
+    chk.checked = nSel === nAll; chk.indeterminate = nSel > 0 && nSel < nAll;
+    g.querySelector(".meta").textContent = `${nSel}/${nAll}곳 · ${fmt(art)}건`;
+  }
+  // 날짜 안내
+  const [a, b] = range(), have = daysInRange();
+  const all = a && b ? rangeDays(a, b) : [];
+  const miss = all.filter(d => !IDX.days[d]);
+  $("daylist").innerHTML = !all.length ? "" :
+    `기간 ${all.length}일 중 수집된 날 <b>${have.length}일</b>` +
+    (have.length ? `<br>${have.map(d => d.slice(5)).join(", ")}` : "") +
+    (miss.length ? `<br><span class="miss">수집 없는 날 ${miss.length}일${miss.length <= 10 ? ": " + miss.map(d => d.slice(5)).join(", ") : ""}</span>` : "");
+  // 합계
+  let tot = 0; selected.forEach(d => tot += cnt[d] || 0);
+  $("sum").innerHTML = `매체 <b>${selected.size}</b>/${Object.keys(SITE).length}곳 · 수집일 <b>${have.length}</b>일 · 기사 <b>${fmt(tot)}</b>건`;
+  $("dl").disabled = !tot;
+}
+
+async function loadDay(day) {
+  const buf = EMB ? Uint8Array.from(atob(EMB.days[day]), c => c.charCodeAt(0))
+    : META ? await decrypt(await fetchBytes(`days/${day}.json.gz.enc`))
+    : await fetchBytes(`days/${day}.json.gz`);
+  let text;
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {   // 서버가 gzip 을 풀어 주지 않은 경우
+    const s = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+    text = await new Response(s).text();
+  } else text = new TextDecoder().decode(buf);
+  return JSON.parse(text);
+}
+
+function styleSheet(ws, widths) {
+  ws.columns = widths.map(w => ({ width: w }));
+  const h = ws.getRow(1);
+  h.font = { bold: true, color: { argb: "FFFFFFFF" } };
+  h.alignment = { horizontal: "center" };
+  h.eachCell(c => c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF305496" } });
+  ws.views = [{ state: "frozen", ySplit: 1 }];
+}
+
+async function download() {
+  const st = $("status"), btn = $("dl");
+  st.className = ""; btn.disabled = true;
+  try {
+    const days = daysInRange(), groupLabel = Object.fromEntries(IDX.groups.map(g => [g.key, g.label]));
+    const rows = [], perDay = {};
+    for (const [k, d] of days.entries()) {
+      st.textContent = `불러오는 중 ${k + 1}/${days.length}일 (${d})…`;
+      const data = await loadDay(d);
+      perDay[d] = {};
+      for (const [dom, title, url, src, seen] of data.rows) {
+        if (!selected.has(dom)) continue;
+        rows.push([dom, title, url, d, src, seen]);
+        perDay[d][dom] = (perDay[d][dom] || 0) + 1;
+      }
+    }
+    st.textContent = `엑셀 만드는 중… ${fmt(rows.length)}건`;
+    await new Promise(r => setTimeout(r, 30));
+    const wb = new ExcelJS.Workbook();
+    wb.created = new Date();
+
+    // 요약: 매체 × 날짜
+    const ws = wb.addWorksheet("요약");
+    const sel = Object.values(SITE).filter(s => selected.has(s.domain));
+    const gorder = Object.fromEntries(IDX.groups.map((g, i) => [g.key, i]));
+    sel.sort((x, y) => (gorder[x.group] - gorder[y.group]) || x.name.localeCompare(y.name, "ko"));
+    ws.addRow(["매체", "유형", "도메인", "수집 상태", ...days, "합계", "수집 경로·사유"]);
+    for (const s of sel) {
+      const ns = days.map(d => perDay[d][s.domain] || 0);
+      ws.addRow([s.name, groupLabel[s.group] || s.group, s.domain, s.level, ...ns, ns.reduce((a, b) => a + b, 0), s.why]);
+    }
+    const tr = ws.addRow(["합계", `${sel.length}곳`, "", "", ...days.map(d => Object.values(perDay[d]).reduce((a, b) => a + b, 0)), rows.length]);
+    tr.font = { bold: true };
+    styleSheet(ws, [18, 12, 22, 13, ...days.map(() => 11), 10, 45]);
+    ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: sel.length + 1, column: days.length + 6 } };
+    ws.addRow([]);
+    ws.addRow([`게시일 ${days[0]} ~ ${days.at(-1)} (수집일 ${days.length}일) · 내려받음 ${new Date().toLocaleString("ko-KR")} · 데이터 갱신 ${IDX.generated}`]);
+
+    // 기사: 매체 순서 → 게시일 → URL
+    const rank = Object.fromEntries(sel.map((s, i) => [s.domain, i]));
+    rows.sort((x, y) => (rank[x[0]] - rank[y[0]]) || (x[3] < y[3] ? -1 : x[3] > y[3] ? 1 : 0));
+    const ILLEGAL = /[\x00-\x08\x0b\x0c\x0e-\x1f]/g;
+    for (let part = 0; part * XL_MAX < rows.length || part === 0; part++) {
+      const ws2 = wb.addWorksheet(part ? `기사_${part + 1}` : "기사");
+      ws2.addRow(["매체", "유형", "도메인", "제목", "URL", "게시일", "발견 경로", "최초 수집"]);
+      for (const [dom, title, url, d, src, seen] of rows.slice(part * XL_MAX, (part + 1) * XL_MAX)) {
+        const s = SITE[dom] || { name: dom, group: "" };
+        const r = ws2.addRow([s.name, groupLabel[s.group] || s.group, dom, title.replace(ILLEGAL, ""),
+          url.length < 255 ? { text: url, hyperlink: url } : url, d,
+          src.split(",").filter(Boolean).map(x => SRC_KO[x] || x).join(","), seen.replace("T", " ")]);
+        if (url.length < 255) r.getCell(5).font = { color: { argb: "FF0563C1" }, underline: true };
+      }
+      styleSheet(ws2, [16, 12, 20, 70, 60, 11, 22, 17]);
+      ws2.autoFilter = { from: { row: 1, column: 1 }, to: { row: ws2.rowCount, column: 8 } };
+    }
+
+    const buf = await wb.xlsx.writeBuffer();
+    const name = `서약사기사_${days[0]}${days.length > 1 ? "_" + days.at(-1) : ""}_${sel.length}곳.xlsx`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+    a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    st.textContent = `완료: ${name} (${fmt(rows.length)}건)`;
+  } catch (e) {
+    console.error(e);
+    st.className = "err"; st.textContent = "실패: " + e.message;
+  } finally { btn.disabled = false; }
+}
+
+document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { setRange(b.dataset.range); refresh(); }));
+["from", "to"].forEach(id => $(id).addEventListener("change", refresh));
+$("q").addEventListener("input", refresh);
+$("selAll").addEventListener("click", () => { Object.keys(SITE).forEach(d => selected.add(d)); refresh(); });
+$("selNone").addEventListener("click", () => { selected.clear(); refresh(); });
+$("selHas").addEventListener("click", () => { const c = countsInRange(); selected = new Set(Object.keys(SITE).filter(d => c[d])); refresh(); });
+$("dl").addEventListener("click", download);
+$("reset").addEventListener("click", () => {
+  setRange("last");
+  selected = new Set(Object.keys(SITE));
+  $("q").value = "";
+  document.querySelectorAll(".sites.closed").forEach(l => l.classList.remove("closed"));
+  document.querySelectorAll(".toggle").forEach(t => t.textContent = "접기");
+  $("status").textContent = ""; $("status").className = "";
+  refresh();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+init();
+</script>
+</body>
+</html>
